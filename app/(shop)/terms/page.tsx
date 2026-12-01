@@ -5,6 +5,7 @@ import { getCatalog } from "@/lib/catalog";
 import { COMPANY, LEGAL_UPDATED } from "@/lib/company";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/terms" },
   title: "Terms & Conditions",
   description: "Terms and conditions for buying 925 sterling silver jewellery from Kohinoor Jewellery W.L.L., Qatar.",
 };

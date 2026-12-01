@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import SimplePage from "@/components/SimplePage";
-export const metadata: Metadata = { title: "Delivery & Returns", description: "Delivery times, exchange and return policy." };
+import { og } from "@/lib/seo";
+export const metadata: Metadata = { title: "Delivery & Returns", description: "Same-day delivery in Doha, Lusail and Al Wakrah, delivery across Qatar, and Kohinoor Jewellery's exchange and return policy.", alternates: { canonical: "/delivery-returns" }, openGraph: og("/delivery-returns") };
 export default function Page() {
   return (
     <SimplePage title="Delivery & returns" crumb="Delivery & returns"><div className="prose">

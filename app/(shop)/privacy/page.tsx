@@ -5,6 +5,7 @@ import { getCatalog } from "@/lib/catalog";
 import { COMPANY, LEGAL_UPDATED } from "@/lib/company";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/privacy" },
   title: "Privacy Policy",
   description: "How Kohinoor Jewellery W.L.L. collects, uses and protects your personal data, in line with Qatar Law No. 13 of 2016.",
 };

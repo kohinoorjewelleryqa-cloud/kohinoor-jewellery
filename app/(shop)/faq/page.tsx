@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import SimplePage from "@/components/SimplePage";
-export const metadata: Metadata = { title: "FAQs & Size Guide", description: "Answers about pricing, hallmarking, sizes, ordering, delivery and exchange." };
+import { og } from "@/lib/seo";
+export const metadata: Metadata = { title: "FAQs & Ring Size Guide", description: "Answers about silver jewellery prices, 925 hallmarking, ring and bangle sizes, ordering, same-day delivery in Qatar and exchanges at Kohinoor Jewellery.", alternates: { canonical: "/faq" }, openGraph: og("/faq") };
 const FAQ: [string, string, string][] = [
   ["price", "How is the price of silver jewellery calculated?", "Most pieces are priced as gram weight × today's silver rate, plus the making charge, plus the value of any stones; the breakdown is shown on the product page. Some pieces have a fixed tag price."],
   ["hallmark", "Is your silver real 925 sterling silver?", "Yes. Every sterling piece is stamped 925 (92.5% pure silver). Fine-silver items are stamped 999."],

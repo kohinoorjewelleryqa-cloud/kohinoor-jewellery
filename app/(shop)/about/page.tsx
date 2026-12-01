@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import SimplePage from "@/components/SimplePage";
 import { getCatalog } from "@/lib/catalog";
-export const metadata: Metadata = { title: "About Us", description: "The story of Kohinoor Jewellery in Doha." };
+import { og } from "@/lib/seo";
+export const metadata: Metadata = { title: "About Us", description: "Kohinoor Jewellery is a silver jewellery shop in the Old Gold Souq, Doha, offering 925 sterling silver designs priced fairly on the daily silver rate.", alternates: { canonical: "/about" }, openGraph: og("/about") };
 export default async function About() {
   const { settings } = await getCatalog();
   return (

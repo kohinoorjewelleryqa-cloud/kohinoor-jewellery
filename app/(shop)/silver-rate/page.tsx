@@ -3,8 +3,9 @@ import SimplePage from "@/components/SimplePage";
 import RateCalculator from "@/components/RateCalculator";
 import { getCatalog } from "@/lib/catalog";
 import { METAL } from "@/lib/constants";
+import { og } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "Today's Silver Rate in Qatar", description: "Today's silver rate in Qatar for 999 fine silver and 925 sterling silver, with a silver jewellery price calculator." };
+export const metadata: Metadata = { title: "Today's Silver Rate in Qatar", description: "Today's silver rate in Qatar per gram for 999 fine silver and 925 sterling silver, updated daily, with a silver jewellery price calculator.", alternates: { canonical: "/silver-rate" }, openGraph: og("/silver-rate") };
 export const revalidate = 600;
 
 export default async function SilverRate() {

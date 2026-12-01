@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import HeroSlider from "@/components/HeroSlider";
 import JewelArt from "@/components/JewelArt";
@@ -6,8 +7,10 @@ import ProductCard from "@/components/ProductCard";
 import { getCatalog } from "@/lib/catalog";
 import { METALS, OCCASIONS } from "@/lib/constants";
 import type { PricedProduct } from "@/lib/types";
+import { og } from "@/lib/seo";
 
 export const revalidate = 600;
+export const metadata: Metadata = { alternates: { canonical: "/" }, openGraph: og("/") };
 
 const OCC_PHOTO: Record<string, string> = {
   Everyday: PHOTOS.earrings[0], Office: PHOTOS.necklaces[3], Party: PHOTOS.lifestyle[2], Eid: PHOTOS.oxidised,

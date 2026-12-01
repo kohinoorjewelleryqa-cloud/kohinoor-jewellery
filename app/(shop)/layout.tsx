@@ -6,6 +6,7 @@ import { Suspense } from "react";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
 import { StoreProvider } from "@/components/StoreProvider";
 import { getCatalog } from "@/lib/catalog";
+import { ld, storeLd, websiteLd } from "@/lib/seo";
 
 export const revalidate = 600;
 
@@ -13,6 +14,7 @@ export default async function ShopLayout({ children }: { children: React.ReactNo
   const { settings, categories, collections, demo } = await getCatalog();
   return (
     <StoreProvider>
+      <script type="application/ld+json" dangerouslySetInnerHTML={ld([storeLd(settings), websiteLd()])} />
       <NavProgress />
       <Suspense fallback={null}><Motion /></Suspense>
       {demo && <div className="demo-bar">Demo mode: showing 2,000 sample products. Connect Supabase to use real data.</div>}

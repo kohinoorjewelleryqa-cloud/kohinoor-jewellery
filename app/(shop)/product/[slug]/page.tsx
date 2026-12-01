@@ -10,14 +10,22 @@ import { METAL, STONES } from "@/lib/constants";
 import { qar } from "@/lib/pricing";
 
 type Props = { params: Promise<{ slug: string }> };
-const site = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+import { SITE as site, breadcrumbLd, ld, og } from "@/lib/seo";
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const p = (await getCatalog()).products.find((x) => x.slug === slug);
+  const cat = await getCatalog();
+  const p = cat.products.find((x) => x.slug === slug);
   if (!p) return {};
-  const desc = `${p.name} in ${METAL[p.metal]?.label}, ${p.weight_g} g. ${qar(p.price)}. SKU ${p.sku}. Same-day delivery in Doha.`;
-  return { title: `${p.name} · ${p.sku}`, description: desc, alternates: { canonical: `/product/${p.slug}` }, openGraph: { title: p.name, description: desc, images: p.images?.[0] ? [p.images[0]] : undefined } };
+  const c = cat.categories.find((x) => x.slug === p.category);
+  const metal = METAL[p.metal]?.label ?? "Silver";
+  const desc = `${p.name} in ${metal}, ${p.weight_g} g, ${qar(p.price)}. ${c ? `Shop ${c.name.toLowerCase()} ` : "Shop "}at Kohinoor Jewellery, Doha: priced on today's silver rate, same-day delivery in Qatar. SKU ${p.sku}.`;
+  return {
+    title: `${p.name}, ${metal}`,
+    description: desc,
+    alternates: { canonical: `/product/${p.slug}` },
+    openGraph: og(`/product/${p.slug}`, { title: `${p.name} | Kohinoor Jewellery Qatar`, description: desc, images: p.images?.[0] ? [{ url: p.images[0], alt: p.name }] : undefined }),
+  };
 }
 
 export default async function ProductPage({ params }: Props) {
@@ -36,12 +44,21 @@ export default async function ProductPage({ params }: Props) {
   const jsonLd = {
     "@context": "https://schema.org", "@type": "Product", name: p.name, sku: p.sku, image: p.images?.length ? p.images : undefined, description: description || undefined,
     brand: { "@type": "Brand", name: "Kohinoor Jewellery" }, material: m?.label,
-    offers: { "@type": "Offer", priceCurrency: "QAR", price: p.price, url, availability: p.stock > 0 ? "https://schema.org/InStock" : "https://schema.org/PreOrder" },
+    category: c?.name, color: m?.label,
+    offers: {
+      "@type": "Offer", priceCurrency: "QAR", price: Math.round(p.price * 100) / 100, url,
+      // Prices follow the daily silver rate.
+      priceValidUntil: new Date(Date.now() + 2 * 864e5).toISOString().slice(0, 10),
+      itemCondition: "https://schema.org/NewCondition",
+      availability: p.stock > 0 ? "https://schema.org/InStock" : "https://schema.org/PreOrder",
+      seller: { "@id": `${site}/#store` },
+    },
   };
+  const crumbs = breadcrumbLd([["Home", "/"], ...(c ? [[c.name, `/jewellery/${c.slug}`] as [string, string]] : []), [p.name, `/product/${p.slug}`]]);
 
   return (
     <main className="wrap">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={ld([jsonLd, crumbs])} />
       <nav className="crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span>/</span>{c && <><Link href={`/jewellery/${c.slug}`}>{c.name}</Link><span>/</span></>}<span>{p.name}</span></nav>
       <div className="pdp">
         <ProductGallery p={p} />
